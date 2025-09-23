@@ -1,5 +1,8 @@
 # app.py
+import warnings
+from sklearn.exceptions import InconsistentVersionWarning
 import os
+import pickle
 from flask import Flask, render_template, request, jsonify
 # Essayer joblib en premier, car c'est souvent utilisé par sklearn
 try:
@@ -16,7 +19,10 @@ app = Flask(__name__)
 # --- Charger le modèle (ou pipeline) ---
 # *** MODIFIE ICI LE CHEMIN VERS TON MODELE ***
 # Utilisation d'une raw string (r"") pour le chemin absolu sous Windows
-MODEL_PATH = r"C:\Users\ACC\Documents\HOLD\Desktop\Bureau VSCode\01 - Les coûts de l'assurance médicale\linear_regression.pkl"
+import os
+warnings.filterwarnings("ignore", category=InconsistentVersionWarning)
+MODEL_PATH = os.path.join(os.getcwd(), "linear_regression.pkl")
+
 
 # Vérification que le fichier existe
 if not os.path.exists(MODEL_PATH):
